@@ -20,7 +20,7 @@ Once you have a [CarbonController](http://javadoc.infectedbytes.com/carbon/contr
 
 Many controllers are using the same button names as the XBox 360 controller does. Because of this CarbonControllers are using the same names. 
 
-Polling for the state of a component is as simple as it is in the gdx-controller extension. 
+Polling for the state of a component is as simple as it is in the gdx-controller extension. But instead of using some magic integer values, you just use an enumeration.
 ```java
 boolean buttonPressed = controller.getButton(CarbonKey.A);
 float axis = controller.getAxis(CarbonAxis.LX);
@@ -28,3 +28,17 @@ PovDirection pov = controller.getPov();
 Vector3 acc = controller.getVector(CarbonVector.ACCELEROMETER);
 ```
 Each component has its own code. This code is controller specific, but this extension hides that from the user, so CarbonKey.A will always be the same button (A on XBox, Cross on Playstation and so on).
+
+## Event based Controller Input
+When polling a controller, you might lose some input events. For some tasks, event based input is also more suited than polling based input. You can either register your listener globally (to match every controller) or to a specific controller. The interface you have to implement is called [CarbonControllerListener](http://javadoc.infectedbytes.com/carbon/controller/com/infectedbytes/carbon/controllers/CarbonControllerListener.html).
+```
+public interface CarbonControllerListener {
+	public void connected(CarbonController controller);
+	public void disconnected(CarbonController controller);
+	public boolean buttonDown(CarbonController controller, CarbonKey key);
+	public boolean buttonUp(CarbonController controller, CarbonKey key);
+	public boolean axisMoved(CarbonController controller, CarbonAxis axis, float value);
+	public boolean povMoved(CarbonController controller, PovDirection value);
+	public boolean vectorChanged(CarbonController controller, CarbonVector vector, Vector3 newVector);
+}
+```
