@@ -31,7 +31,7 @@ Each component has its own code. This code is controller specific, but this exte
 
 ## Event based Controller Input
 When polling a controller, you might lose some input events. For some tasks, event based input is also more suited than polling based input. You can either register your listener globally (to match every controller) or to a specific controller. The interface you have to implement is called [CarbonControllerListener](http://javadoc.infectedbytes.com/carbon/controller/com/infectedbytes/carbon/controllers/CarbonControllerListener.html).
-```
+```java
 public interface CarbonControllerListener {
 	public void connected(CarbonController controller);
 	public void disconnected(CarbonController controller);
@@ -42,3 +42,11 @@ public interface CarbonControllerListener {
 	public boolean vectorChanged(CarbonController controller, CarbonVector vector, Vector3 newVector);
 }
 ```
+Each method receives the Controller instance for which the event was triggered. The first two methods are called when a controller is connected or disconnected. But unfortunately this only works on Android. The other methods should be self-explanatory. 
+
+A CarbonControllerListener can be either added to specific CarbonController, to get only the events of this instance, or to the [CarbonControllers](http://javadoc.infectedbytes.com/carbon/controller/com/infectedbytes/carbon/controllers/CarbonControllers.html) class, in which it will listen for events of all CarbonControllers. 
+```java
+controller.addListener(listener); // receive events only from this instance
+Controllers.addListener(listener); // receive events from all CarbonControllers
+```
+If you don't want to implement all these metods, but only a few of them, you can subclass [CarbonControllerAdapter](http://javadoc.infectedbytes.com/carbon/controller/com/infectedbytes/carbon/controllers/CarbonControllerAdapter.html).
