@@ -52,3 +52,7 @@ Controllers.addListener(listener); // receive events from all CarbonControllers
 If you don't want to implement all these metods, but only a few of them, you can subclass [CarbonControllerAdapter](http://javadoc.infectedbytes.com/carbon/controller/com/infectedbytes/carbon/controllers/CarbonControllerAdapter.html).
 
 Like the gdx ControllerListener, some of the methods return a boolean. This is used if multiple listeners were registered globally or with a specific controller. If such a method returns false, the event will be handed to the next listener. If it returns true, the event is handled and will not be propagated any further.
+
+## Integration into your project
+This extension uses the gdx-controllers.jar, so you have to add that to your project. For informations on adding it to your project, look at [gdx-controllers](https://github.com/libgdx/libgdx/wiki/Controllers#integration-into-your-project). 
+If you have added the dependencies to your project, you can add the CarbonController library too.
