@@ -1,3 +1,5 @@
+![Carbon Controller Icon](http://infectedbytes.com/sites/default/files/pictures/tutorials/libgdx/controller/3/large_carboncontroller.png)
+
 This extension uses the LibGDX-controller extension. So if you want to use this, you have to add gdx-controllers to your project. 
 All in all you use it the same way, you would use the LibGDX-controller extension. 
 
