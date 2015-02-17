@@ -9,12 +9,4 @@ In the above example, you could get the state of the A-button by the following:
 getButton(CarbonKey.A)
 ```
 
-### Usage
-All in all you use it the same way, you would use the LibGDX-controller extension. 
-If you want to query all connected devices, you would use the following:
-```java
-for(CarbonController controller : CarbonControllers.getControllers()) {
-  Gdx.app.log(TAG, controller.getName());
-}
-```
-Like the Controller class from LibGDX, all methods of a controller must be executed in the rendering thread.
+For more information look at [CarbonController](https://github.com/InfectedBytes/Carbon/wiki/CarbonController)
